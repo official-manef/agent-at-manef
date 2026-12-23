@@ -23,6 +23,7 @@ def require(condition, code="invalid"):
 
 def _text(data):
     text = core.checked(data)
+    require(text.strip())
     require(not re.search(
         r"(?i)\bbearer\s+[\w.+/=-]{10,}|\b(?:xox[baprs]-|AIza|gh[pousr]_|github_pat_|sk-)[\w-]{12,}"
         r"|(?:access[_-]?token|refresh[_-]?token|api[_-]?key|password|secret)[\"']?\s*[:=]\s*[\"']?[\w+./=-]{8,}"
@@ -259,10 +260,13 @@ def request(action, workspace, *, instance=None, project=None, role=None, core_o
         if saving:
             rec = records[0]
             require("origin" not in rec, "unsupported_backend")
-            require(expected_sha256 == rec["sha256"] and
-                    expected_revision in (None, report["effective_revision"]), "conflict")
+            guard = report["core_revision" if core_owner else "effective_revision"]
+            require(expected_sha256 == rec["sha256"] and expected_revision in (None, guard), "conflict")
             candidate = core.location(from_file)
             require(root not in candidate.parents and not core.excluded(candidate.name))
+            require(candidate.suffix == ".md" and not candidate.name.startswith("."))
+            protected = core.PRIVATE_DIRS | {"runtime", ".obsidian", ".aws", ".gnupg", ".config"}
+            require(not any(_key(part) in protected for part in candidate.parts))
             data = _read(candidate)
             require(sum(len(b or b"") for b in bodies.values()) - rec["size"] + len(data) <= core.MAX_TOTAL)
             changed = data != bodies[rec["locator"]]
@@ -276,6 +280,10 @@ def request(action, workspace, *, instance=None, project=None, role=None, core_o
         recheck()
         if rendering:
             dest = core.separate(target, root)
+            for parent in dest.parents:
+                require(_key(parent.name) not in core.PRIVATE_DIRS | {".obsidian", "runtime"})
+                require(not any(os.path.lexists(parent / marker) for marker in
+                                (".obsidian", ".context-scope.json", core.STATE)))
             files = {r["layer"] + "/" + r["path"]: bodies[r["locator"]] for r in records}
             files[".context-scope.json"] = core.json_bytes(dict(**report, resources=records))
             core.fresh(dest, files, apply)

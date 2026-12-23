@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -21,10 +22,18 @@ def main():
             assert hashlib.sha256(p.read_bytes()).hexdigest() == receipt["bundle_sha256"]
         assert paths[0].read_bytes() == paths[1].read_bytes()
         with zipfile.ZipFile(paths[0]) as z:
+            assert set(z.namelist()) == {"agent-at-manef/" + n for n in [*receipt["sha256"], "receipt.json"]}
+            assert not any(part.startswith(".") for n in z.namelist() for part in n.split("/"))
             z.extractall(root)
         kit = root / "agent-at-manef"
         for name, expected in receipt["sha256"].items():
             assert hashlib.sha256((kit / name).read_bytes()).hexdigest() == expected
+        for path in [*kit.rglob("*.md"), *kit.glob("examples/**/*.json")]:
+            assert not re.search(rb"(?i)https?://|[\w.-]+@[\w.-]+\.[a-z]{2,}|/(?:home|users)/|\+\d{10,}", path.read_bytes())
+        with zipfile.ZipFile(kit / "agent-at-manef.pyz") as engine:
+            assert engine.read("LICENSE") == (kit / "LICENSE").read_bytes()
+            assert all(n.startswith("agent_ssot/") or n in {"LICENSE", "source.json", "__main__.py"}
+                       for n in engine.namelist())
         readme = (kit / "README.md").read_text(encoding="utf-8")
         commands = [shlex.split(line)[1:] for line in readme.splitlines() if line.startswith("python ")]
         assert len(commands) == 10

@@ -46,6 +46,10 @@ class Refusal(ValueError):
     """Invalid input, integrity failure or unsafe operation; never includes secret values."""
 
 
+class LockConflict(Refusal):
+    """Another cooperative operation acquired the lock."""
+
+
 def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
@@ -480,7 +484,7 @@ def locked(target):
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError as exc:
-        raise Refusal("Operation lock exists; inspect its owner before retrying") from exc
+        raise LockConflict("Operation lock exists; inspect its owner before retrying") from exc
     os.close(fd)
     try:
         yield

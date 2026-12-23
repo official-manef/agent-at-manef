@@ -44,14 +44,14 @@ Request fresh context before every task or material decision. Use `--known-revis
 
 ## Writes and recovery
 
-Copy the example to a dedicated temporary folder before editing. Create a reviewed UTF-8 file outside the workspace. Replace the uppercase variables below with digest values from the appropriate fresh get. See the [offline walkthrough](../skills/agent-at-manef/README.md) for a fully runnable synthetic edit.
+Copy the example to a dedicated temporary folder before editing. Create a reviewed, nonempty UTF-8 Markdown (.md) file outside the workspace. Replace the uppercase variables below with digest values from the appropriate fresh get. See the [offline walkthrough](../skills/agent-at-manef/README.md) for a fully runnable synthetic edit.
 
 ```sh
 python -m agent_at_manef context save --workspace ../demo --instance frontend-booking --path design.md --from-file ../reviewed.md --expected-sha256 FILE_SHA --expected-revision EFFECTIVE_SHA
 python -m agent_at_manef context save-core --workspace ../demo --core-owner frontend --path charter.md --from-file ../reviewed-core.md --expected-sha256 CHARTER_SHA
 ```
 
-Review the preview. Add `--apply` only for that approved scope. The save receipt describes the previous generation and candidate digest. Resolve again after writing. A guarded no-op writes no content. Use `ABSENT` only to fill a vacant, predeclared slot in an existing folder. Ordinary reads fail while a required file is missing. Add a new slot through reviewed map maintenance. The core-owner selector is an explicit declaration. Verify actual authority separately.
+Review the preview. Add `--apply` only for that approved scope. The save receipt describes the previous generation and candidate digest. Resolve again after writing. A guarded no-op writes no content. Use `ABSENT` only to fill a vacant, predeclared slot in an existing folder. Ordinary reads fail while a required file is missing. Add a new slot through reviewed map maintenance. For save-core the optional expected revision is the core_revision from a scoped get. The core-owner selector is an explicit declaration. Verify actual authority separately.
 
 Two complete reads detect drift, including edits preserving mtime and size. The local writer takes an exclusive cooperative lock, rechecks the map and selected bytes, then replaces one file atomically. Creation uses an exclusive hard link followed by removal of the staging name. Unsupported filesystems fail closed. A crash may leave a lock or staging file. Inspect ownership and recovery copies manually. Readers return an error during contention. Re-read after bounded retry. Uncooperative last-instant writers, hostile same-user processes, crash durability and an editor changing files after the final read require host controls.
 

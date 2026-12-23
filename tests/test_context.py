@@ -257,6 +257,31 @@ class InstanceTests(unittest.TestCase):
         with self.assertRaises(core.Refusal):
             core.reconcile(legacy, dest, "generic", apply=True)
 
+    def test_protected_files_and_generated_parents(self):
+        (self.root / "runtime").mkdir()
+        candidate = self.root / "runtime" / "sample.md"
+        candidate.write_text("never import")
+        with self.assertRaises(core.Refusal):
+            self.save(from_file=candidate, apply=True)
+        for marker in (".obsidian", ".context-scope.json", core.STATE):
+            path = self.root / marker
+            path.touch()
+            with self.assertRaises(core.Refusal):
+                ctx.request("render", self.w, instance=A, target=self.root / "nested", apply=True)
+            path.unlink()
+        self.assertFalse((self.root / "nested").exists())
+
+    def test_core_revision_guard_and_blank_rejection(self):
+        receipt = self.resolve()
+        args = dict(core_owner="frontend", path="charter.md", from_file=self.candidate,
+                    expected_sha256=receipt["resources"][0]["sha256"], apply=True)
+        with self.assertRaisesRegex(ctx.Problem, "conflict"):
+            ctx.request("save-core", self.w, expected_revision="0" * 64, **args)
+        ctx.request("save-core", self.w, expected_revision=receipt["core_revision"], **args)
+        self.candidate.write_bytes(b" ")
+        with self.assertRaises(core.Refusal):
+            self.save(apply=True)
+
     def test_process_determinism_status_and_redaction(self):
         args = ("resolve", "--instance", A)
         run = self.cli(*args)

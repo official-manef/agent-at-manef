@@ -47,6 +47,8 @@ def main(argv):
         result = context.request(**parse(argv))
     except context.Problem as exc:
         code = str(exc)
+    except core.LockConflict:
+        code = "conflict"
     except FileNotFoundError:
         code = "incomplete"
     except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError):

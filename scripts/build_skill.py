@@ -49,9 +49,15 @@ def build():
     for name in ("README.md", "SKILL.md", "scripts/context.py"):
         files[name] = blob(PREFIX + name)
     names = git("ls-tree", "--name-only", "-r", commit, "--", "examples/scoped").decode().splitlines()
+    example = "examples/scoped/"
+    allowed = {example + "workspace.json", example + "instances.json"}
+    manifest = json.loads(blob(example + "instances.json"))
+    for layer in ("cores", "instances"):
+        for row in manifest[layer]:
+            allowed.update(example + layer + "/" + row["id"] + "/" + r["path"] for r in row["resources"])
+    if set(names) != allowed or len(names) != 15:
+        raise ValueError("Review the complete demo allowlist before packaging")
     for name in names:
-        if not name.endswith((".md", ".json")):
-            raise ValueError("Unexpected example file")
         files[name] = blob(name)
     receipt = dict(commit=commit, tree=tree, context_schema=2, license="MIT",
                    sha256={name: sha(data) for name, data in files.items()})
