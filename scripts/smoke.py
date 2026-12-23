@@ -33,6 +33,16 @@ with tempfile.TemporaryDirectory() as folder:
     executed = run('run', '--bundle', bundle, '--request', '{"command":"echo","args":{"text":"synthetic"}}',
                    '--execute', module='agent_at_manef.runtime')
     assert executed['result'] == {'text': 'synthetic'} and executed['ai_calls'] == 0
+    example = base/'team'
+    run('init', '--template', 'team', '--target', example, '--apply')
+    args = ('--workspace', example, '--root', 'pemilik')
+    assert run('team', *args, '--project', 'pendaftaran')['owner'] == 'produk'
+    flow = ('handoff', *args, '--file', ROOT/'examples/handoff/ready.json')
+    receipt = run(*flow)
+    assert not receipt['acknowledged'] and run(*flow, '--ack', receipt['inspection'])['acknowledged']
+    run('render', '--workspace', example, '--platform', 'generic', '--team-root', 'pemilik',
+        '--project', 'kelas-pagi', '--target', base/'program', '--apply')
+    run('verify', '--target', base/'program')
     source = base/'context'
     run('init', '--target', source)
     assert not source.exists()

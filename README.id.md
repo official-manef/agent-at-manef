@@ -8,6 +8,37 @@ Agent@Manef adalah toolkit lokal untuk menyimpan identitas, mandat, konteks proy
 
 Ini bukan server AI, layanan sinkronisasi otomatis, atau jaminan bahwa semua model akan berperilaku sama. Toolkit tidak memindahkan login, menyalin credential, menjalankan model, maupun membuat bot cloud otomatis.
 
+## Coba tim dengan lima agen
+
+Kelas Pagi pindah ruangan. Laporan lama menyebut semua tes lulus untuk 20 kursi.
+Siapa yang bertanggung jawab atas kuota baru 16 kursi? Bukti apa yang perlu dicek ulang?
+
+[Panduan hierarki dan konteks](docs/team-context.id.md) · [Templat siap salin](templates/team/README.md) ·
+[Peta contoh](agent_ssot/templates/team/policies/peta.md)
+
+```mermaid
+flowchart TD
+    H["Pemilik"] --> A["Asisten"]
+    H --> P["Produk"]
+    H --> K["Komersial"]
+    P --> T["Teknis"]
+    K --> G["Program"]
+```
+
+Dari folder repo dengan Python 3.10+, jalankan pratinjau lalu buat contoh di luar repo.
+
+```sh
+python -m agent_at_manef init --template team --target ../class-team
+python -m agent_at_manef init --template team --target ../class-team --apply
+python -m agent_at_manef team --workspace ../class-team --root pemilik --project pendaftaran
+python -m agent_at_manef handoff --workspace ../class-team --root pemilik --file examples/handoff/changed.json
+```
+
+Hasilnya menunjukkan `produk` sebagai penanggung jawab. Langkah terakhir sengaja
+menghasilkan `file-changed` (kode keluar 1) karena salinan penerima berubah.
+Semua data latihan fiktif. Simpan konteks asli di ruang kerja privat terpisah.
+Tanpa opsi `--template team`, contoh lama dengan satu agen tetap berlaku.
+
 ## Tiga cara menggunakan
 
 | Kebutuhan | Alur |

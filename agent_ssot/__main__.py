@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 import zipfile
-from . import catalog, __version__, assessment, capabilities, core
+from . import catalog, __version__, assessment, capabilities, core, team
 
 
 class RedactingParser(argparse.ArgumentParser):
@@ -24,6 +24,7 @@ def main(argv=None):
     p.add_argument("--requirements", required=True)
     p.add_argument("--target-profile", required=True)
     p = sub.add_parser("init", help="Preview/create a private canonical workspace")
+    p.add_argument("--template", choices=("researcher", "team"), default="researcher")
     p.add_argument("--target", required=True)
     p.add_argument("--apply", action="store_true")
     p = sub.add_parser("new", help="Preview/add a canonical agent")
@@ -34,6 +35,15 @@ def main(argv=None):
     p.add_argument("--apply", action="store_true")
     p = sub.add_parser("doctor", help="Validate canonical schema and curated content")
     p.add_argument("--workspace", required=True)
+    for name in ("team", "handoff"):
+        p = sub.add_parser(name, help="Check team ownership" if name == "team" else "Compare handoff evidence")
+        p.add_argument("--workspace", required=True)
+        p.add_argument("--root", required=True, help="Human owner slug outside the agent roster")
+        if name == "team":
+            p.add_argument("--project", help="Return only this project's reporting line")
+        else:
+            p.add_argument("--file", required=True, help="A private JSON draft outside shared context")
+            p.add_argument("--ack", help="Recheck and acknowledge a matching inspection ID")
     p = sub.add_parser("inventory", help="Read-only candidate/identical-content inventory of an existing setup")
     p.add_argument("--source", required=True)
     p = sub.add_parser("import", help="Stage one explicitly selected context file for human review")
@@ -49,6 +59,8 @@ def main(argv=None):
         p.add_argument("--target", required=True)
         p.add_argument("--platform", choices=core.PLATFORMS, required=True)
         p.add_argument("--agent", action="append")
+        p.add_argument("--team-root", help="Validate a team and prepare one role per target")
+        p.add_argument("--project", help="With --team-root, select the owner of one project")
         p.add_argument("--quarantine-stale", action="store_true", help="Move only unchanged obsolete managed files into local history")
         p.add_argument("--apply", action="store_true")
     p = sub.add_parser("verify", help="Verify managed output hashes, not model understanding")
@@ -71,7 +83,12 @@ def main(argv=None):
         elif cmd == "assess":
             result = assessment.compare(core.obj(core.read(args.requirements)), core.obj(core.read(args.target_profile)))
         elif cmd == "init":
-            result = core.init(args.target, args.apply)
+            initialize = team.init if args.template == "team" else core.init
+            result = initialize(args.target, args.apply)
+        elif cmd == "team":
+            result = team.inspect(args.workspace, args.root, args.project)
+        elif cmd == "handoff":
+            result = team.handoff(args.workspace, args.root, args.file, args.ack)
         elif cmd == "new":
             result = core.new_agent(args.workspace, args.id, args.name, args.owner, args.mission, args.credential_name, args.apply)
         elif cmd == "doctor":
@@ -83,7 +100,12 @@ def main(argv=None):
         elif cmd == "import":
             result = core.import_context(args.workspace, args.source, args.file, args.agent, args.platform, args.apply)
         elif cmd in {"render", "reconcile"}:
-            result = core.reconcile(args.workspace, args.target, args.platform, args.agent, args.apply, args.quarantine_stale)
+            workspace, agents = args.workspace, args.agent
+            if args.team_root is not None:
+                workspace, agents = team.select_view(workspace, args.team_root, args.target, agents, args.project)
+            elif args.project is not None:
+                raise core.Refusal("A project selection requires --team-root")
+            result = core.reconcile(workspace, args.target, args.platform, agents, args.apply, args.quarantine_stale)
         elif cmd == "verify":
             result = core.verify(args.target)
         elif cmd == "backup":

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "task_id": "uji-batas",
+  "project": "pendaftaran",
+  "from": "produk",
+  "to": "teknis",
+  "task": "Periksa dua kasus batas kuota pada simulasi kelas.",
+  "next_step": "Cocokkan bukti sebelum menerima laporan. Jangan membuka pendaftaran.",
+  "reported": {
+    "revision": "revision-2",
+    "file_revision": "test-v2",
+    "environment": "sandbox",
+    "passed": 2,
+    "failed": 0
+  },
+  "observed": {
+    "revision": "revision-2",
+    "file_revision": "test-local-edit",
+    "environment": "sandbox",
+    "passed": 2,
+    "failed": 0
+  }
+}

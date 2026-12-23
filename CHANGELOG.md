@@ -9,6 +9,10 @@
 
 ## Unreleased
 
+- Add a five-role team starter, optional scoped rendering and project ownership checks.
+- Compare handoff evidence offline and recheck receipts against the current context.
+- Include Indonesian and English guides, reusable notes and synthetic exercises. Existing
+  default starter, workspace and backup formats remain at v1.
 - Enforce an explicit 64-container JSON nesting limit independently of Python parser recursion behavior; cover Python 3.14 in CI.
 - Align English and Indonesian candidate documentation with package metadata `0.2.0rc2`.
 
