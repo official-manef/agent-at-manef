@@ -20,8 +20,9 @@ It returns the roster and project map, or one accountable role and its reporting
 Use a short external owner ID. The example uses `pemilik`. Output can contain private role IDs.
 
 `render` and `reconcile` accept `--team-root HUMAN` with exactly one `--agent SLUG` or
-`--project SLUG`. Project selection resolves the owning role and includes that role's entire
-context plus shared notes. Use separate workspaces for tenants. The validated snapshot is used
+`--project SLUG`. Project selection emits just the owning descriptor, charter and project card.
+Only role selection includes the whole role and shared folders. For an explicit manifest,
+use [context commands](scoped-context.md). Use separate workspaces for tenants. The validated snapshot is used
 for that invocation. Recheck the preview after any source edit. Another role's managed files
 or an untracked nonempty target directory without a manifest block this option.
 

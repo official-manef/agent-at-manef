@@ -46,6 +46,10 @@ class Refusal(ValueError):
     """Invalid input, integrity failure or unsafe operation; never includes secret values."""
 
 
+class LockConflict(Refusal):
+    """Another cooperative operation acquired the lock."""
+
+
 def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
@@ -198,6 +202,8 @@ def bounded(files, *, rendered=False):
 
 def load_workspace(root):
     root = location(root)
+    if any(p.name.casefold() in {"cores", "instances", "instances.json"} for p in root.iterdir()):
+        raise Refusal("Project extension requires context commands. Legacy backups cannot represent it")
     config = obj(read(root / "workspace.json"))
     if (not isinstance(config, dict) or type(config.get("schema_version")) is not int
             or config != {"schema_version": VERSION, "kind": "agent-ssot-workspace"}):
@@ -392,6 +398,7 @@ class WorkspaceSnapshot:
     root: Path
     files: object
     agents: object
+    project_scope: str | None = None
 
 
 def snapshot(workspace):
@@ -430,6 +437,8 @@ def render_files(workspace, platform, selected=None):
     output["START-HERE.md"] = ("# Generated Agent SSOT workspace\n\nOpen the selected agents/<id>/ folder and read AGENTS.md.\nCanonical context is authoritative; do not edit generated files to change the agent.\nAccounts, model behavior and runtime state remain separate.\n").encode()
     bounded(output, rendered=True)
     metadata = {"platform": platform, "agents": chosen, "source_fingerprint": digest(json_bytes({n: digest(d) for n, d in sorted(files.items())}))}
+    if isinstance(workspace, WorkspaceSnapshot) and workspace.project_scope:
+        metadata["project_scope"] = workspace.project_scope
     return root, output, metadata
 
 
@@ -475,7 +484,7 @@ def locked(target):
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError as exc:
-        raise Refusal("Operation lock exists; inspect its owner before retrying") from exc
+        raise LockConflict("Operation lock exists; inspect its owner before retrying") from exc
     os.close(fd)
     try:
         yield
@@ -491,6 +500,17 @@ def reconcile(workspace, target, platform, selected=None, apply=False, quarantin
 
     def plan():
         state = get_state(target)
+        if (target / ".context-scope.json").exists():
+            raise Refusal("Use a fresh target outside scoped snapshots")
+        if state["files"] and state.get("project_scope") != metadata.get("project_scope"):
+            raise Refusal("Project scope changed. Choose a fresh destination")
+        if metadata.get("project_scope") and target.exists():
+            expected = set(state["files"]) | {LOCK, STATE}
+            parents = {str(p) for n in expected for p in PurePosixPath(n).parents}
+            for path in target.rglob("*"):
+                no_links(path)
+                if path.relative_to(target).as_posix() not in (parents if path.is_dir() else expected):
+                    raise Refusal("Unmanaged data or history in a project target")
         actions, before = {}, {}
         for name in sorted(set(state["files"]) | set(files)):
             path = target / relative(name)
@@ -514,6 +534,8 @@ def reconcile(workspace, target, platform, selected=None, apply=False, quarantin
             else:
                 action = "conflict"
             actions[name] = action
+        if metadata.get("project_scope") and state["files"] and set(actions.values()) != {"unchanged"}:
+            raise Refusal("Preserve the previous project snapshot and choose a fresh target")
         return state, actions, before
 
     state, actions, before = plan()

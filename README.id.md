@@ -2,6 +2,8 @@
 
 **Satu sumber konteks. Banyak platform. Bisa dirapikan, dibackup, dan dipindahkan.**
 
+[Satu core dan konteks per proyek](docs/scoped-context.md) · [Skill portabel](skills/agent-at-manef/README.md)
+
 [English README](README.md) · [Mulai](docs/getting-started.md) · [Migrasi](docs/migration.md) · [Backup](docs/backup-restore.md)
 
 Agent@Manef adalah toolkit lokal untuk menyimpan identitas, mandat, konteks proyek, keputusan, dan prosedur agent secara terpusat. File untuk masing-masing platform dibuat dari sumber tersebut—bukan menjadi versi kebenaran yang berbeda.

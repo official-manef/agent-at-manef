@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "workspace_id": "demo",
+  "cores": [
+    {
+      "id": "frontend",
+      "resources": [
+        {
+          "id": "charter",
+          "path": "charter.md"
+        },
+        {
+          "id": "rules",
+          "path": "rules.md"
+        },
+        {
+          "id": "keyboard",
+          "path": "methods/keyboard.md"
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "frontend-booking",
+      "core_agent_id": "frontend",
+      "project_id": "booking",
+      "resources": [
+        {
+          "id": "context",
+          "path": "context.md"
+        },
+        {
+          "id": "design",
+          "path": "design.md"
+        },
+        {
+          "id": "decision",
+          "path": "decisions/layout.md"
+        },
+        {
+          "id": "guide",
+          "path": "docs/guide.md"
+        },
+        {
+          "id": "check",
+          "path": "skills/review.md"
+        }
+      ]
+    },
+    {
+      "id": "frontend-catalog",
+      "core_agent_id": "frontend",
+      "project_id": "catalog",
+      "resources": [
+        {
+          "id": "context",
+          "path": "context.md"
+        },
+        {
+          "id": "design",
+          "path": "design.md"
+        },
+        {
+          "id": "decision",
+          "path": "decisions/layout.md"
+        },
+        {
+          "id": "guide",
+          "path": "docs/guide.md"
+        },
+        {
+          "id": "check",
+          "path": "skills/review.md"
+        }
+      ]
+    }
+  ]
+}

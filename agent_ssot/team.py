@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path, PurePosixPath
+from types import MappingProxyType
 import re
 
 from . import core
@@ -111,7 +112,15 @@ def select_view(workspace, root, target, agents=None, project=None):
     if project is not None:
         if agents is not None or core.slug(project) not in projects:
             raise core.Refusal("Select a registered project or an agent")
-        agents = [projects[project]]
+        owner = projects[project]
+        agents = [owner]
+        # Legacy roles have no declared reusable methods. Exclude all implicit folders.
+        prefix = f"agents/{owner}/"
+        names = ("agent.json", "AGENT.md", f"projects/{project}.md")
+        files = {prefix + n: snapshot.files[prefix + n] for n in names}
+        scope = core.digest(core.json_bytes([str(snapshot.root), owner, project]))
+        snapshot = core.WorkspaceSnapshot(snapshot.root, MappingProxyType(files),
+                                          MappingProxyType({owner: snapshot.agents[owner]}), scope)
     if not agents or len(agents) != 1 or agents[0] not in snapshot.agents:
         raise core.Refusal("Choose one team role per view")
     dest = core.separate(target, snapshot.root)

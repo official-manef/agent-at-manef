@@ -1,0 +1,1 @@
+CATALOG-DESIGN — Compare products.
