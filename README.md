@@ -43,6 +43,29 @@ An agent's identity lives in one app, its project decisions in another, and its 
 
 This is a **local-first context lifecycle toolkit**, not a hosted service, universal agent runtime, or a promise of identical model behavior.
 
+## Try a five-agent team
+
+A class moves to a smaller room. The old report says all tests passed for 20 seats.
+Who owns the new limit of 16, and what should the next agent check?
+
+[Walk through the team](docs/team-context.md) · [Panduan Indonesia](docs/team-context.id.md) ·
+[Context templates](templates/team/README.md) · [Inspect the sample](agent_ssot/templates/team/policies/peta.md)
+
+The coordinator reports to the human owner. Two leads route work to their specialists; the role folders remain side by side. Before building a plan, [interview it one decision at a time](docs/grill-me.md) or [copy the English/Indonesian prompt](templates/grill-me.md).
+
+Run from a checkout with Python 3.10+. The first command previews the new workspace.
+
+```sh
+python -m agent_at_manef init --template team --target ../class-team
+python -m agent_at_manef init --template team --target ../class-team --apply
+python -m agent_at_manef team --workspace ../class-team --root pemilik --project pendaftaran
+python -m agent_at_manef handoff --workspace ../class-team --root pemilik --file examples/handoff/changed.json
+```
+
+The project belongs to `produk`. The last command intentionally returns `file-changed`
+(exit 1) because the receiving copy has a local edit. All data is fictional.
+Keep your real team outside this checkout. The original single-agent starter remains the default.
+
 ## Choose your starting point
 
 | Your situation | Recommended path | Outcome |
@@ -219,6 +242,8 @@ No adapter automatically installs a CLI, creates a hosted bot, activates hooks, 
 | Command | Purpose | Default |
 |---|---|---|
 | `init` / `new` | Create canonical workspace / agent | Preview |
+| `team` | Validate reporting lines, note headers and project ownership | Read-only |
+| `handoff` | Compare two sets of declared evidence and check a receipt | Read-only |
 | `capabilities` | Declare interface/schema/adapter capabilities, without inspecting accounts | Read-only |
 | `doctor` | Validate canonical schema and detect selected unsafe content | Read-only |
 | `inventory` | Find known instruction files and identical-content candidates | Read-only |

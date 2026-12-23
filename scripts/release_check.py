@@ -113,9 +113,13 @@ from pathlib import Path
 import agent_at_manef, agent_ssot
 from agent_at_manef import api
 from agent_at_manef.runtime import Runtime, scaffold
-from agent_ssot import core
+from agent_ssot import core, team
 with tempfile.TemporaryDirectory() as td:
     root = Path(td).resolve(); source = root / "canonical"
+    sample = root / "team"
+    assert team.init(sample)["mode"] == "preview" and not sample.exists()
+    team.init(sample, apply=True)
+    assert team.inspect(sample, "pemilik", "kelas-pagi")["owner"] == "program"
     bundle = root / "runtime"
     scaffold(bundle, apply=True)
     result = Runtime(bundle).dispatch({"command": "echo", "args": {"text": "installed"}}, execute=True)

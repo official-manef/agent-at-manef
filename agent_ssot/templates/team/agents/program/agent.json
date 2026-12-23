@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "program",
+  "name": "Program",
+  "owner": "komersial",
+  "mission": "Menyiapkan satu program mitra dan melaporkan kesiapan kepada Komersial.",
+  "credential_names": []
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "komersial",
+  "name": "Komersial",
+  "owner": "asisten",
+  "mission": "Menjaga kesepakatan layanan, komitmen klien dan alur pendapatan.",
+  "credential_names": []
+}

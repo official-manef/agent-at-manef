@@ -34,7 +34,11 @@ def describe():
             "python_minimum": "3.10",
             "filesystem_required": True,
         },
+        "workspace_templates": ["researcher", "team"],
+        "handoff_schema_versions": [1],
         "commands": {
+            "team": {"mutating": False},
+            "handoff": {"mutating": False, "declaration_comparison_only": True},
             "capabilities": {"mutating": False},
             "assess": {"mutating": False, "declaration_comparison_only": True},
             "catalog": {"mutating": False, "declaration_comparison_only": True},

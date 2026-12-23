@@ -10,6 +10,26 @@ Run from the source checkout with `python -m agent_at_manef`. Optional local ins
 
 `doctor --workspace PATH` validates workspace/agent schema, canonical path rules, required charters/context and selected text patterns. No live accounts or external links are checked.
 
+## Optional team workflow
+
+`init --template team --target PATH [--apply]` creates the fictional classroom workspace.
+Omitting the option selects the original `researcher` example. Use a new destination outside the source checkout.
+
+`team --workspace PATH --root HUMAN [--project SLUG]` validates the [team conventions](team-context.md).
+It returns the roster and project map, or one accountable role and its reporting line.
+Use a short external owner ID. The example uses `pemilik`. Output can contain private role IDs.
+
+`render` and `reconcile` accept `--team-root HUMAN` with exactly one `--agent SLUG` or
+`--project SLUG`. Project selection resolves the owning role and includes that role's entire
+context plus shared notes. Use separate workspaces for tenants. The validated snapshot is used
+for that invocation. Recheck the preview after any source edit. Another role's managed files
+or an untracked nonempty target directory without a manifest block this option.
+
+`handoff --workspace PATH --root HUMAN --file DRAFT.json [--ack INSPECTION]` checks the team
+and [evidence format](team-context.md#handoff-checks). Exit 0 means matching declarations.
+Both `conflict` and `file-changed` return JSON on stdout with exit 1. Invalid input or a stale
+acknowledgment returns a redacted error on stderr with exit 1. No receipt is written to disk.
+
 ## Existing sources
 
 `inventory --source PATH` discovers known instruction filenames without opening private config/session stores. An unreadable directory refuses the scan instead of reporting an empty or incomplete success. Byte-identical groups are review candidates, not automatic identity merges. Narrow the source if the 512-candidate limit is reached.
