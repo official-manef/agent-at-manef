@@ -26,6 +26,8 @@ of the model, harness and hosting vendor. Repository slug: `agent-at-manef`. The
 The new namespace is `agent_at_manef`; source installation also provides `agent-at-manef`.
 No PyPI/npm release or hosted agent library is implied by this rename.
 
+[Shared cores and isolated project instances](docs/scoped-context.md) · [Portable skill](skills/agent-at-manef/README.md)
+
 [Library API](docs/library.md) · [Ecosystem review](docs/research.md) ·
 [Instruction files](docs/instruction-files.md) · [Product roadmap](docs/product.md)
 

@@ -9,3 +9,4 @@ recursive-exclude * __pycache__ *.py[cod]
 global-exclude .env .env.* *.env *.pem *.key
 recursive-include agent_ssot/templates *.md *.json
 recursive-include agent_at_manef/runtime/templates *.txt
+recursive-include skills/agent-at-manef *.md *.py

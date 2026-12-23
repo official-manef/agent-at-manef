@@ -108,6 +108,10 @@ def check(dist):
             cmd = scripts / (name + (".exe" if os.name == "nt" else ""))
             if json.loads(run([str(cmd), "capabilities"], root)) != current:
                 raise ValueError("Console script mismatch")
+        scoped = json.loads(run([str(python), "-I", "-m", "agent_at_manef", "context", "resolve",
+                                 "--workspace", str(src / "examples/scoped"), "--instance", "frontend-booking"], root))
+        if len(scoped["resources"]) != 8 or scoped["project_id"] != "booking":
+            raise ValueError("Installed context resolution failed")
         exercise = r'''import json, tempfile
 from pathlib import Path
 import agent_at_manef, agent_ssot

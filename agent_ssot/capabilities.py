@@ -37,6 +37,7 @@ def describe():
         "workspace_templates": ["researcher", "team"],
         "handoff_schema_versions": [1],
         "commands": {
+            "context": {"schema_version": 2, "mutating": True, "default_mode": "preview", "apply_flag": "--apply"},
             "team": {"mutating": False},
             "handoff": {"mutating": False, "declaration_comparison_only": True},
             "capabilities": {"mutating": False},

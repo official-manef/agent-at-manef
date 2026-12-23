@@ -14,9 +14,14 @@ class RedactingParser(argparse.ArgumentParser):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["context"]:
+        from . import context_cli
+        return context_cli.main(argv[1:])
     parser = RedactingParser(description="Agent@Manef — define, reconcile and move curated agent context.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("context", help="Explicit project instance and core operations")
     sub.add_parser("capabilities", help="Report offline interface/schema/adapter contracts, not runtime readiness")
     c = sub.add_parser("catalog", help="Validate local metadata; never install entries")
     c.add_argument("--file", required=True)

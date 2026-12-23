@@ -59,7 +59,7 @@ python -m agent_at_manef verify --target ../view-produk
 
 Check `../view-produk/agents/produk/AGENTS.md`. Use `--agent teknis` in place of `--project pendaftaran` and another destination to prepare Technical's separate view. Use the same team flags with `reconcile`. Team validation and rendering use the same in-memory snapshot during each call. Inspect the preview again after changes.
 
-Selecting a project selects its **entire owning role** plus all policies, decisions and skills. There is no inherited access to child notes. Keep different tenants in separately permissioned workspaces. Review local files and old history before use. The ordinary v1 commands without team flags still permit all roles, and v1 backups contain the full curated workspace. Never publish real backups or generated views.
+Selecting a project emits its owner descriptor, charter and exact card. Role selection still includes shared folders. Legacy validation reads the team. Use [scoped context](scoped-context.md) for isolated reads. Project snapshots can be verified or repeated unchanged. Use a fresh destination after any edit. There is no inherited access to child notes. Keep different tenants in separately permissioned workspaces. Review local files and old history before use. The ordinary v1 commands without team flags still permit all roles, and v1 backups contain the full curated workspace. Never publish real backups or generated views.
 
 ## Handoff checks
 

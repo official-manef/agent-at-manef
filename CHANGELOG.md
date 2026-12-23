@@ -9,6 +9,12 @@
 
 ## Unreleased
 
+- Add opt-in context schema 2 with stable IDs, explicit shared cores and isolated overlays.
+- Resolve byte revisions on demand, preview guarded saves and render fresh snapshots.
+- Limit legacy team project output to its owner descriptor, charter and requested card.
+  Refuse to archive an extended workspace in a v1 backup.
+- Build a reproducible offline context skill from committed source and test the documented commands.
+
 - Add a five-role team starter, optional scoped rendering and project ownership checks.
 - Compare handoff evidence offline and recheck receipts against the current context.
 - Include Indonesian and English guides, reusable notes and synthetic exercises. Existing

@@ -84,7 +84,7 @@ python -m agent_at_manef render --workspace ../class-team --team-root pemilik --
 python -m agent_at_manef verify --target ../view-produk
 ```
 
-Buka `../view-produk/agents/produk/AGENTS.md`. Untuk menguji pelaksana, ganti `--project pendaftaran` dengan `--agent teknis` dan gunakan tujuan baru. Setiap tampilan memuat seluruh ranah satu peran beserta `policies/`, `decisions/` dan `skills/`. Semua catatan bersama akan terlihat oleh peran terpilih. Pisahkan ruang kerja, akun dan izin untuk klien yang berbeda. Cadangan v1 memuat seluruh tim.
+Buka `../view-produk/agents/produk/AGENTS.md`. Untuk menguji pelaksana, ganti `--project pendaftaran` dengan `--agent teknis` dan gunakan tujuan baru. Pilihan proyek memuat deskriptor pemilik, mandat, dan satu kartu proyek. Pilihan peran tetap memuat folder bersama. Validasi v1 membaca seluruh tim. Pakai [konteks per instance](scoped-context.md) untuk membatasi pembacaan. Gunakan tujuan baru bila isi proyek berubah. Pisahkan ruang kerja, akun dan izin untuk klien yang berbeda. Cadangan v1 memuat seluruh tim.
 
 Gunakan `--team-root` juga ketika menjalankan `reconcile`. Tanpa opsi ini, perilaku v1 tetap berlaku dan semua peran dapat masuk ke keluaran. Periksa juga berkas lokal yang tidak dikelola dan riwayat keluaran lama.
 
