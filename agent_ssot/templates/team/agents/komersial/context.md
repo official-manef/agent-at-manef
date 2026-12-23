@@ -16,7 +16,7 @@ Pastikan semua draf Kelas Pagi memakai kuota 16 kursi. Semua data dalam contoh i
 
 ## Tanggung jawab
 
-Menjaga kesepakatan layanan, komitmen klien dan alur pendapatan. Lapor kepada **Pemilik**. Lihat [mandat](AGENT.md) dan [aturan tim](../../policies/cara-kerja.md).
+Menjaga kesepakatan layanan, komitmen klien dan alur pendapatan. Lapor kepada **Asisten**. Lihat [mandat](AGENT.md) dan [aturan tim](../../policies/cara-kerja.md).
 
 ## Keadaan pada 23 Desember 2026
 

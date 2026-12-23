@@ -9,13 +9,15 @@ A class moves from a room with 20 seats to one with 16. Last week's report says 
 ```mermaid
 flowchart TD
     H["Human owner"] --> A["Assistant"]
-    H --> P["Product"]
-    H --> C["Commercial"]
+    A --> P["Product"]
+    A --> C["Commercial"]
     P --> T["Technical"]
     C --> S["Program"]
 ```
 
-The assistant (`asisten`) coordinates priorities across three peers. Product (`produk`) owns the booking feature and delegates checks to Technical (`teknis`). Commercial (`komersial`) owns service commitments and receives a limited summary from Program (`program`). Direct assignments can skip a communication hop. Accountability stays with the project's owner.
+The coordinator (`asisten`) reports to the human owner and manages two leads. Product (`produk`) owns the booking feature and delegates checks to Technical (`teknis`). Commercial (`komersial`) owns service commitments and routes requests to Program (`program`); Program returns a scoped summary through Commercial. The coordinator does not take over either lead’s project.
+
+**Storage is not the reporting tree.** All five role folders are siblings under `agents/`. Each descriptor’s `owner` sets its reporting parent, independent of the directory layout. A reporting line does not grant access to another role’s notes or authorize sending a message. The CLI describes the chain; it does not contact agents or enforce provider permissions.
 
 A role has a durable mandate. A project card assigns work to one role. A temporary worker can perform a bounded task. Shared procedures describe reusable methods. Keep tool permissions, credentials and runtime identities separate from all four.
 
@@ -31,7 +33,7 @@ python -m agent_at_manef team --workspace ../class-team --root pemilik
 python -m agent_at_manef team --workspace ../class-team --root pemilik --project kelas-pagi
 ```
 
-The first command previews 29 files. The roster includes five agents and five project cards. The last command resolves `program` → `komersial` → `pemilik`. The human ID is outside the roster. In this opt-in convention:
+The first command previews 29 files. The roster includes five agents and five project cards. The last command resolves `program` → `komersial` → `asisten` → `pemilik`. The human ID is outside the roster. In this opt-in convention:
 
 - `agent.json` uses the existing `owner` field for the immediate parent ID. Each path must reach the supplied root. Unknown parents, cycles and the reserved scope `shared` are refused.
 - A single `agents/<id>/projects/<project>.md` determines the accountable owner. Move that card and adjust its header and references when ownership changes. Duplicate slugs fail validation.

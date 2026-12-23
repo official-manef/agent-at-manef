@@ -51,6 +51,8 @@ Who owns the new limit of 16, and what should the next agent check?
 [Walk through the team](docs/team-context.md) · [Panduan Indonesia](docs/team-context.id.md) ·
 [Context templates](templates/team/README.md) · [Inspect the sample](agent_ssot/templates/team/policies/peta.md)
 
+The coordinator reports to the human owner. Two leads route work to their specialists; the role folders remain side by side. Before building a plan, [interview it one decision at a time](docs/grill-me.md) or [copy the English/Indonesian prompt](templates/grill-me.md).
+
 Run from a checkout with Python 3.10+. The first command previews the new workspace.
 
 ```sh

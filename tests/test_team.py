@@ -51,29 +51,47 @@ class TeamTests(unittest.TestCase):
         with self.assertRaises(core.Refusal):
             team.init(self.base / "unused", "false")
 
-    def test_reports_to_one_human_with_three_peers(self):
+    def test_coordinator_reports_to_owner_and_routes_through_two_leads(self):
         report = team.inspect(self.home, "pemilik")
         self.assertEqual(report["reports_to"], {
-            "asisten": "pemilik", "produk": "pemilik", "komersial": "pemilik",
+            "asisten": "pemilik", "produk": "asisten", "komersial": "asisten",
             "teknis": "produk", "program": "komersial"})
         self.assertEqual(report["projects"]["pendaftaran"], "produk")
         self.assertFalse(report["permissions_verified"])
         code, result = self.cli("team", "--workspace", self.home, "--root", "pemilik",
                                 "--project", "kelas-pagi")
         self.assertEqual(code, 0)
-        self.assertEqual(result["reporting_line"], ["program", "komersial", "pemilik"])
+        self.assertEqual(result["reporting_line"], ["program", "komersial", "asisten", "pemilik"])
         self.assertNotIn("produk", json.dumps(result))
         with self.assertRaises(core.Refusal):
             team.inspect(self.home, "pemilik", "unknown-project")
+
+    def test_operational_reports_do_not_inherit_private_role_folders(self):
+        root = self.home / "agents"
+        self.assertEqual({p.name for p in root.iterdir() if p.is_dir()},
+                         {"asisten", "produk", "komersial", "teknis", "program"})
+        self.assertEqual(team.inspect(self.home, "pemilik", "alat-uji")["reporting_line"],
+                         ["teknis", "produk", "asisten", "pemilik"])
+        snapshot, roles = team.select_view(self.home, "pemilik", self.base / "view", ["asisten"])
+        output = core.render_files(snapshot, "generic", roles)[1]
+        self.assertFalse(any(p.startswith(("agents/produk/", "agents/komersial/"))
+                             or p.endswith("/uji-kuota.md") for p in output))
+        self.assertTrue(any(p.startswith("agents/asisten/") for p in output))
+
+    def test_reporting_parent_can_change_without_moving_knowledge(self):
+        self.change("agents/produk/agent.json", '"owner": "asisten"', '"owner": "pemilik"')
+        self.assertEqual(team.inspect(self.home, "pemilik", "alat-uji")["reporting_line"],
+                         ["teknis", "produk", "pemilik"])
+        self.assertTrue((self.home / "agents/produk/projects/pendaftaran.md").is_file())
 
     def test_unresolved_parent_self_and_long_cycle_refused(self):
         path = "agents/produk/agent.json"
         for target in ("missing", "produk", "teknis"):
             with self.subTest(owner=target):
-                self.change(path, '"owner": "pemilik"', '"owner": ' + json.dumps(target))
+                self.change(path, '"owner": "asisten"', '"owner": ' + json.dumps(target))
                 with self.assertRaises(core.Refusal):
                     team.inspect(self.home, "pemilik")
-                self.change(path, '"owner": ' + json.dumps(target), '"owner": "pemilik"')
+                self.change(path, '"owner": ' + json.dumps(target), '"owner": "asisten"')
         with self.assertRaises(core.Refusal):
             team.inspect(self.home, "produk")
 

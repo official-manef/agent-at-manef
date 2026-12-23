@@ -12,11 +12,11 @@ ai-first: true
 
 ## Untuk agent berikutnya
 
-Pemilik manusia memimpin tiga agen sejajar. Asisten mengoordinasikan ringkasan, Produk mengelola aplikasi, dan Komersial mengelola layanan.
+Asisten melapor ke Pemilik dan mengoordinasikan Produk serta Komersial. Produk memimpin Teknis; Komersial memimpin Program. Semua folder peran tetap sejajar di bawah `agents/`. Letak folder bukan garis komando atau izin untuk membaca catatan peran lain.
 
 ## Pembagian kerja
 
-Teknis melapor kepada Produk. Program melapor kepada Komersial. Setiap tugas memiliki satu penanggung jawab dan satu pelaksana utama. Peran hanya menjelaskan tanggung jawab. Periksa izin aplikasi secara terpisah.
+Asisten meneruskan permintaan untuk Teknis melalui Produk dan untuk Program melalui Komersial. Hasil kembali melalui pemimpin yang sama. Setiap tugas memiliki satu penanggung jawab dan satu pelaksana utama. Peran hanya menjelaskan tanggung jawab. Periksa izin aplikasi secara terpisah.
 
 ## Urutan baca
 

@@ -1,6 +1,6 @@
 # Komersial
 
-Menjaga kesepakatan layanan, komitmen klien dan alur pendapatan. Peran ini melapor kepada **Pemilik**.
+Menjaga kesepakatan layanan, komitmen klien dan alur pendapatan. Peran ini melapor kepada **Asisten**.
 
 ## Tanggung jawab
 

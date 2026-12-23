@@ -16,7 +16,7 @@ Pastikan pendaftaran Kelas Pagi berhenti setelah kursi ke-16. Semua data dalam c
 
 ## Tanggung jawab
 
-Menetapkan perilaku aplikasi dan kriteria penerimaan fitur. Lapor kepada **Pemilik**. Lihat [mandat](AGENT.md) dan [aturan tim](../../policies/cara-kerja.md).
+Menetapkan perilaku aplikasi dan kriteria penerimaan fitur. Lapor kepada **Asisten**. Lihat [mandat](AGENT.md) dan [aturan tim](../../policies/cara-kerja.md).
 
 ## Keadaan pada 23 Desember 2026
 

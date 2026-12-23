@@ -9,8 +9,8 @@ Kelas Pagi pindah ke ruangan dengan 16 kursi. Laporan lama menyatakan semua tes 
 ```mermaid
 flowchart TD
     H["Pemilik manusia"] --> A["Asisten"]
-    H --> P["Produk"]
-    H --> K["Komersial"]
+    A --> P["Produk"]
+    A --> K["Komersial"]
     P --> T["Teknis"]
     K --> G["Program"]
 ```
@@ -23,7 +23,9 @@ flowchart TD
 | [Teknis](../agent_ssot/templates/team/agents/teknis/context.md) | Alat uji dan pekerjaan teknis | Hasil aktual untuk Produk |
 | [Program](../agent_ssot/templates/team/agents/program/context.md) | Operasi khusus mitra di bawah Komersial | Ringkasan untuk Komersial tanpa daftar peserta |
 
-Tiga peran pertama sejajar. Asisten menyatukan ringkasan tanpa mengambil alih keputusan tim lain. Pemilik boleh langsung menugaskan spesialis. Produk tetap bertanggung jawab atas pendaftaran saat Teknis mengujinya. Mengelola alat bersama tidak memberi akses ke seluruh proyek.
+Asisten melapor kepada Pemilik dan mengoordinasikan dua pemimpin: Produk dan Komersial. Permintaan Asisten untuk Program lewat Komersial; hasilnya kembali melalui Komersial. Teknis melapor melalui Produk. Setiap proyek tetap dimiliki peran yang tercantum pada kartunya.
+
+**Folder sejajar, jalur laporan berbeda.** Kelima folder peran berdampingan di bawah `agents/`. Kolom `owner` pada deskriptor agen, bukan posisi folder, menentukan atasan operasionalnya. Hubungan atasan tidak memberi akses ke catatan bawahan atau izin menghubungi agen. CLI menampilkan rantai tersebut; aplikasi dan pemilik tetap menentukan izin nyata.
 
 Setiap peran memiliki ID tetap, mandat, batas tindakan dan kriteria selesai. Buat peran permanen bila ada tanggung jawab berulang. Gunakan prosedur bersama untuk pekerjaan berulang yang tidak memerlukan identitas tersendiri. Untuk penugasan singkat, catat pelaksana di kartu tugas. Keberadaan berkas peran tidak membuktikan agen sedang berjalan.
 
@@ -39,7 +41,7 @@ python -m agent_at_manef team --workspace ../class-team --root pemilik
 python -m agent_at_manef team --workspace ../class-team --root pemilik --project kelas-pagi
 ```
 
-Hasilnya memuat lima peran dan lima kartu proyek. Jalur pelaporan `kelas-pagi` adalah Program → Komersial → Pemilik. Periksa juga `pendaftaran` yang dimiliki Produk.
+Hasilnya memuat lima peran dan lima kartu proyek. Jalur pelaporan `kelas-pagi` adalah Program → Komersial → Asisten → Pemilik. Periksa juga `pendaftaran` yang dimiliki Produk.
 
 Di profil ini, `owner` dalam `agent.json` menunjuk atasan langsung. `owner` pada kepala catatan menunjuk peran yang menyimpan catatan atau `shared`. ID pemilik manusia berasal dari `--root` dan berada di luar daftar agen. Satu kartu `agents/<id>/projects/<proyek>.md` menentukan satu pemilik proyek. Bila proyek pindah, pindahkan satu kartu itu, sesuaikan pemilik catatan dan rujukannya, lalu uji lagi. Siklus, pemilik hilang, dan ID proyek ganda menghentikan pemeriksaan.
 

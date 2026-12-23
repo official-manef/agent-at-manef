@@ -19,11 +19,13 @@ Siapa yang bertanggung jawab atas kuota baru 16 kursi? Bukti apa yang perlu dice
 ```mermaid
 flowchart TD
     H["Pemilik"] --> A["Asisten"]
-    H --> P["Produk"]
-    H --> K["Komersial"]
+    A --> P["Produk"]
+    A --> K["Komersial"]
     P --> T["Teknis"]
     K --> G["Program"]
 ```
+
+Asisten melapor ke Pemilik; permintaan untuk Program melalui Komersial, sedangkan pekerjaan Teknis melalui Produk. Folder kelima peran tetap sejajar. Untuk menguji keputusan sebelum bekerja, [ikuti panduan Grill Me](docs/grill-me.md) atau [salin prompt Indonesia/Inggris](templates/grill-me.md).
 
 Dari folder repo dengan Python 3.10+, jalankan pratinjau lalu buat contoh di luar repo.
 

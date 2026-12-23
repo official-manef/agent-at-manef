@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "produk",
   "name": "Produk",
-  "owner": "pemilik",
+  "owner": "asisten",
   "mission": "Menetapkan perilaku aplikasi dan kriteria penerimaan fitur.",
   "credential_names": []
 }

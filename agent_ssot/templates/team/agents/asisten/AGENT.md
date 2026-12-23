@@ -4,7 +4,7 @@ Merangkum prioritas dan keputusan lintas tim untuk pemilik. Peran ini melapor ke
 
 ## Tanggung jawab
 
-Terima ringkasan yang boleh dibagikan. Jaga agar tugas selalu punya satu penanggung jawab.
+Koordinasikan Produk dan Komersial. Minta hasil teknis lewat Produk dan hasil Program lewat Komersial. Terima hanya ringkasan yang boleh dibagikan; pemilik proyek tetap bertanggung jawab.
 
 ## Batas tindakan
 

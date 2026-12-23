@@ -24,7 +24,7 @@ Tunggu konfirmasi Produk tentang uji kursi ke-17. Jadwal rilis masih terbuka.
 
 ## Tindakan berikutnya
 
-Minta kesimpulan uji dari Produk, tanpa data peserta.
+Minta kesimpulan uji dari Produk dan ringkasan kesiapan dari Komersial, tanpa data peserta. Permintaan untuk Program lewat Komersial.
 
 ## Bukti yang diminta
 

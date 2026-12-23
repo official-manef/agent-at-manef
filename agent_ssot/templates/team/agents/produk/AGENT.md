@@ -1,6 +1,6 @@
 # Produk
 
-Menetapkan perilaku aplikasi dan kriteria penerimaan fitur. Peran ini melapor kepada **Pemilik**.
+Menetapkan perilaku aplikasi dan kriteria penerimaan fitur. Peran ini melapor kepada **Asisten**.
 
 ## Tanggung jawab
 
