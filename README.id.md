@@ -125,9 +125,9 @@ bukan menggandakan sumber keputusan. Perubahan organisasi tidak dilakukan otomat
 
 ## Agent@Manef dan library
 
-Nama produk kini **Agent@Manef**, slug repo `agent-at-manef`. Ini produk Manef yang dibuat Rahman;
-upstream tetap ditujukan ke akun Rahman. Transfer kepemilikan masih menunggu penerimaan saat
-pemeriksaan terakhir. Jangan menganggap pergantian nama sebagai transfer yang sudah selesai.
+Nama produk kini **Agent@Manef**, slug repo `agent-at-manef`. Ini produk Manef yang dibuat Rahman.
+Upstream resmi berada di akun Rahman; transfer repository asli terverifikasi pada 25 Desember 2026.
+Perubahan ini bukan publikasi paket baru. Jangan menganggap pergantian nama saja sebagai bukti transfer.
 
 Namespace baru `agent_at_manef` dan CLI `agent-at-manef` tersedia melalui instalasi source.
 Namespace/CLI lama dan format backup versi 1 dipertahankan. Belum ada publikasi PyPI/npm.
