@@ -6,7 +6,7 @@
 
 Define agents once. Audit existing setups. Reconcile drift. Back up curated knowledge. Move to another platform without rebuilding your operating context.
 
-[![CI](https://github.com/official-manef/agent-at-manef/actions/workflows/ci.yml/badge.svg)](https://github.com/official-manef/agent-at-manef/actions/workflows/ci.yml)
+[![CI](https://github.com/rahmanef63/agent-at-manef/actions/workflows/ci.yml/badge.svg)](https://github.com/rahmanef63/agent-at-manef/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Local first](https://img.shields.io/badge/local--first-no%20runtime%20dependencies-slateblue)](docs/architecture.md)
@@ -31,11 +31,9 @@ No PyPI/npm release or hosted agent library is implied by this rename.
 [Library API](docs/library.md) · [Ecosystem review](docs/research.md) ·
 [Instruction files](docs/instruction-files.md) · [Product roadmap](docs/product.md)
 
-The designated upstream is `rahmanef63/agent-at-manef`. Repository ID `1414110928` was renamed
-in place; at the last verified ownership read it still belongs to `official-manef` while the
-transfer awaits acceptance. This review branch prepares the canonical links; do not mark the
-ownership migration complete or create a conflicting replacement repository. See
-[the transfer runbook](docs/governance.md).
+The canonical upstream is `rahmanef63/agent-at-manef`. Repository ID `1414110928` was
+transferred in place and verified on 25 December 2026. The former owner address resolved
+to the same repository at the acceptance check. See [the transfer runbook](docs/governance.md).
 
 ## The problem
 
@@ -94,7 +92,7 @@ Keep your real team outside this checkout. The original single-agent starter rem
 Requirements: **Python 3.10+**. Git is needed only to clone this toolkit. Core commands have no third-party runtime dependencies, make no network requests and never launch an AI runtime.
 
 ```sh
-git clone https://github.com/official-manef/agent-at-manef.git
+git clone https://github.com/rahmanef63/agent-at-manef.git
 cd agent-at-manef
 
 # Preview first. No destination workspace is created.
@@ -274,16 +272,16 @@ These guards are **not** OS sandboxing, complete PII/secret detection, signed pr
 
 ## Canonical upstream and contribution forks
 
-The designated upstream is **`rahmanef63/agent-at-manef`**, pending transfer acceptance.
-Until the same stable repository ID is verified there, clone and review links,
-package metadata and the CI badge use the current `official-manef/agent-at-manef` source.
-After acceptance, issues, releases, documentation links and stars should refer to the upstream. Manef is the
+The canonical upstream is **`rahmanef63/agent-at-manef`**, verified as the original
+repository ID `1414110928` on 25 December 2026. Clone and review links, package metadata,
+the CI badge, issues and any authorized releases should refer to this upstream. Manef is the
 maintenance/contribution identity; a fork is a working copy, not another product authority.
 Contributor branches return changes through upstream pull requests. Fork updates must preserve
 unique work and never use force-reset as a synchronization policy.
 
-Ownership changes must finish before a former upstream address is reused as a fork. See the
-[ownership and fork runbook](docs/governance.md), including acceptance and redirect checks.
+Preserve the former upstream address as a redirect. Reusing it as a repository or fork
+requires a separate decision because that removes the redirect. See the
+[ownership and fork runbook](docs/governance.md).
 The project does not create an organization, synchronize account credentials or run an automatic
 fork-sync schedule.
 
@@ -361,4 +359,4 @@ These commands are validation steps, not evidence that a particular checkout has
 
 The package metadata requires Python 3.10 or newer and declares no runtime dependencies. It defines the `agent-at-manef` and compatibility `agent-ssot` command-line entry points. The metadata version is `0.2.0rc2`; that does not imply a published package release.
 
-The repository describes the designated upstream as `rahmanef63/agent-at-manef`, while the README’s governance note says the ownership transfer was awaiting acceptance at its last verified read. Do not represent that transfer as completed without new verification.
+The original repository ID `1414110928` was verified under `rahmanef63/agent-at-manef` on 25 December 2026. The ownership transfer does not imply a new package-registry release, deployment, or runtime acceptance.

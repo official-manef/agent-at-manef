@@ -34,12 +34,13 @@ README/badges/package URLs and contributor instructions. Review CI at the new ad
 This document specifies the desired arrangement. Its presence alone does not prove that a
 transfer, collaborator grant, fork, or synchronization occurred.
 
-## Do not reuse the old address too early
+## Preserve the old address redirect
 
 GitHub normally redirects the old address after a transfer. Creating a repository or fork at
-that address removes the redirect. First update official URLs and verify ownership. Only then
-reuse `official-manef/agent-at-manef` as a contribution fork of the new upstream, if the address is
-available. Do not create a copy under the destination to bypass pending acceptance.
+that address removes the redirect. Update official URLs and verify ownership first. Keep
+`official-manef/agent-at-manef` as a redirect; reusing that address as a contribution fork
+requires a separate, explicit decision to remove the redirect. Do not create a copy under
+the destination to bypass pending acceptance.
 
 When a fork is created, verify its `fork` flag and `parent`/`source` metadata point to the
 intended upstream ID, rather than assuming the name establishes ancestry. No private context
@@ -101,3 +102,14 @@ destination returned 404 through the same connection; that does not establish
 acceptance. Keep the CI badge and review handoff on the reachable current source
 until the same stable ID is verified at the destination. Do not restart, cancel,
 or replace the pending transfer. No repository ownership changed in this review.
+
+## Ownership verification — 25 December 2026
+
+The transfer was verified under `rahmanef63/agent-at-manef` with the original
+repository ID `1414110928`, public visibility and default branch `main`. At the
+acceptance check, both the new address and the former `official-manef/agent-at-manef`
+address resolved to this same repository. The reviewed main revision was
+`eeac43aa6312c06926e39d6808f087db4ed4cb66`. Current clone, issue, review and badge
+links use the canonical upstream. This verifies repository ownership only, not a
+registry release, a new fork or an application deployment. The earlier dated
+observations above remain part of the project history.
