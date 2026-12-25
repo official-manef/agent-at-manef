@@ -56,7 +56,7 @@ Tanpa opsi `--template team`, contoh lama dengan satu agen tetap berlaku.
 Butuh Python 3.10+; tidak ada dependency runtime pihak ketiga.
 
 ```sh
-git clone https://github.com/official-manef/agent-at-manef.git
+git clone https://github.com/rahmanef63/agent-at-manef.git
 cd agent-at-manef
 python -m agent_at_manef init --target ../konteks-agent
 python -m agent_at_manef init --target ../konteks-agent --apply
@@ -118,7 +118,7 @@ Agent@Manef tetap dapat digunakan tanpa MSO. Integrasi live MSO belum diverifika
 [Kontrak portabilitas](docs/portability.md) · [Integrasi MSO](docs/integrations/mso.md) ·
 [Kepemilikan dan fork](docs/governance.md)
 
-Upstream yang ditetapkan: **rahmanef63/agent-at-manef**. Dibuat oleh
+Upstream resmi: **rahmanef63/agent-at-manef**. Dibuat oleh
 [Rahman](https://github.com/rahmanef63), dikelola bersama
 [Manef](https://github.com/official-manef). Fork dipakai untuk kontribusi yang diperlukan,
 bukan menggandakan sumber keputusan. Perubahan organisasi tidak dilakukan otomatis.
@@ -166,11 +166,11 @@ Pengujian kriptografi nyata terpisah dari core yang tidak memerlukan model atau 
 
 ## Status alamat repository
 
-Tujuan upstream tetap `rahmanef63/agent-at-manef`, menunggu penerimaan transfer.
-Pada pemeriksaan 17 Oktober 2026, repository dengan ID `1414110928` masih berada
-di [official-manef/agent-at-manef](https://github.com/official-manef/agent-at-manef).
-Gunakan sumber tersebut untuk CI dan PR review sampai ID yang sama terverifikasi
-di tujuan; penggantian nama bukan bukti bahwa transfer pemilik sudah selesai.
+Pada pemeriksaan 17 Oktober 2026, repository ID `1414110928` masih berada di
+`official-manef/agent-at-manef`. Transfer repository asli selesai dan ID yang sama
+terverifikasi pada 25 Desember 2026 di [rahmanef63/agent-at-manef](https://github.com/rahmanef63/agent-at-manef).
+Gunakan upstream ini untuk clone, CI, issue dan PR review. Alamat sebelumnya mengarah
+ke repository yang sama saat verifikasi. Transfer ini bukan publikasi paket baru.
 
 ## Runtime deterministik opsional
 
