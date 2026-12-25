@@ -118,6 +118,12 @@ The starter creates a fictional `researcher`. Open `../my-codex-agents/agents/re
 
 > **Keep your context private.** This repository is public reusable tooling. Put personal/client context in a separate private workspace/repository. Do not add your agent files, credentials or backups to a public fork.
 
+## Already installed?
+
+Paste this instruction into your agent: **Update Agent@Manef to the latest reviewed source revision from the verified repository. Identify how my current copy was installed, record the exact commit and version, preserve my private canonical workspace, preview generated changes, and stop on conflicts. Do not reinstall from an unverified registry or recreate my context.**
+
+Follow the [existing-installation update guide](docs/getting-started.md#5-update-an-existing-installation) for source, installed Python packages and portable skill archives.
+
 ## Optional deterministic-first actions
 
 The separate [local runtime](docs/runtime.md) now scaffolds reviewed Python actions,

@@ -69,6 +69,12 @@ Pada Windows, gunakan `py -3` bila diperlukan. Pada Linux/macOS, gunakan `python
 
 Workspace awal berisi contoh fiktif `researcher`. Ubah mandat dan konteksnya, atau tambahkan agent menggunakan perintah `new`. Buka folder agent hasil render di aplikasi tujuan dan ikuti panduan platformnya.
 
+## Sudah pernah memasang?
+
+Salin instruksi ini ke agent: **Perbarui Agent@Manef ke revisi source terbaru yang sudah direview dari repo terverifikasi. Identifikasi cara instalasi yang sedang dipakai, catat commit dan versi persisnya, pertahankan workspace canonical privat saya, preview perubahan output, dan berhenti jika ada konflik. Jangan memasang ulang dari registry yang belum terverifikasi atau membuat ulang konteks saya.**
+
+Ikuti [panduan pembaruan](docs/getting-started.md#5-update-an-existing-installation) untuk checkout, paket Python terpasang, dan arsip skill portabel.
+
 ## Bukan hanya install
 
 `inventory` memeriksa file instruksi yang dikenal tanpa membuka penyimpanan credential atau database sesi. `import` hanya mengambil file teks yang dipilih eksplisit dan menaruhnya sebagai kandidat di inbox; sumber lama tidak diubah.
